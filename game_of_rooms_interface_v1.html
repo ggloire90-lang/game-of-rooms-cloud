@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAME OF ROOMS — THE NEWS LEGENDS</title>
+<style>
+:root{--gold:#e7b84b;--bg:#090b10;--panel:#141821;--muted:#aab1c0;--line:#292f3b;--green:#46d18a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#252033 0,#090b10 42%);color:#f6f7fb;font-family:Arial,Helvetica,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6%;border-bottom:1px solid var(--line);gap:20px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:20px}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#fff;margin-top:5px}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#d7dbe5;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:35px 22px}
+.hero{padding:42px 35px;border:1px solid #3b3323;border-radius:20px;background:linear-gradient(120deg,#1b1c25,#11131a 70%);display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:center}
+.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(32px,5vw,55px);margin:12px 0}.hero p{color:var(--muted);line-height:1.6;max-width:600px}
+.btn{border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer;background:var(--gold);color:#17130a}.btn.secondary{background:#242a35;color:#fff;border:1px solid #424958}.hero-art{font-size:90px;text-align:center;color:var(--gold);filter:drop-shadow(0 0 20px #b8872a55)}
+.status{margin-top:20px;padding:15px 18px;border:1px solid var(--line);background:#10141b;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.status span{color:var(--muted)}.status strong{color:var(--green)}
+h2{margin:38px 0 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.card .icon{font-size:32px}.card h3{margin:12px 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.5}.tag{display:inline-block;font-size:11px;color:var(--gold);border:1px solid #65522a;border-radius:20px;padding:5px 9px;margin:5px 0 12px}
+.sessions{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.sessions p{color:var(--muted)}#apiResult{font-size:13px;color:var(--muted);word-break:break-word}
+footer{text-align:center;padding:30px;color:#777f90;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">GAME OF ROOMS<small>THE NEWS LEGENDS</small></div>
+ <nav><a href="#accueil">Accueil</a><a href="#jeux">Catalogue</a><a href="#sessions">Sessions</a><a href="#serveur">État du serveur</a></nav>
+</header>
+<main>
+<section class="hero" id="accueil">
+ <div><div class="eyebrow">L'ARÈNE DU GAMING</div><h1>Joue. Défie.<br><span style="color:var(--gold)">Connecte tes amis.</span></h1>
+ <p>Bienvenue sur GAME OF ROOMS, une plateforme en construction pour découvrir des jeux gratuits et préparer des sessions de jeu avec tes amis.</p>
+ <a href="#jeux"><button class="btn">Découvrir les jeux</button></a>
+ <a href="#sessions"><button class="btn secondary">Voir les sessions</button></a></div>
+ <div class="hero-art">♜<div style="font-size:16px;letter-spacing:4px">GAME ON</div></div>
+</section>
+<div class="status" id="serveur"><div><span>État de l'API :</span> <strong id="apiStatus">Vérification…</strong><div id="apiResult">Connexion à Render…</div></div><button class="btn secondary" onclick="checkServer()">Tester le serveur</button></div>
+<h2 id="jeux">Catalogue de jeux</h2>
+<div class="grid">
+ <article class="card"><div class="icon">🕹️</div><h3>Jeux PC gratuits</h3><span class="tag">Catalogue en préparation</span><p>Découvre des jeux gratuits et open source compatibles PC. Les jeux seront ajoutés après vérification de leur licence.</p><button class="btn secondary" onclick="alert('Le catalogue jouable sera ajouté dans une prochaine version.')">Explorer</button></article>
+ <article class="card"><div class="icon">🎮</div><h3>Jeux rétro & homebrew</h3><span class="tag">Sélection à venir</span><p>Une rubrique dédiée aux créations homebrew et aux jeux dont l'utilisation est autorisée.</p><button class="btn secondary" onclick="alert('La rubrique rétro est en préparation.')">Voir la sélection</button></article>
+ <article class="card"><div class="icon">👥</div><h3>Multijoueur</h3><span class="tag">Fonction démo</span><p>Prépare l'organisation des sessions et l'accès de tes amis. Le jeu en streaming sera ajouté séparément.</p><button class="btn secondary" onclick="document.querySelector('#sessions').scrollIntoView({behavior:'smooth'})">Accéder aux sessions</button></article>
+</div>
+<h2 id="sessions">Sessions de jeu</h2>
+<section class="sessions"><h3>Sessions disponibles</h3><p>Cette interface demande la liste des sessions à l'API. Pour l'instant, le serveur renvoie une liste de démonstration vide.</p><button class="btn" onclick="loadSessions()">Actualiser les sessions</button><p id="sessionResult">Aucune session chargée pour le moment.</p></section>
+</main>
+<footer>GAME OF ROOMS — THE NEWS LEGENDS · Prototype de plateforme · Le streaming de jeux n'est pas encore activé</footer>
+<script>
+const API='https://game-of-rooms-cloud.onrender.com';
+async function checkServer(){
+ const s=document.getElementById('apiStatus'),r=document.getElementById('apiResult');
+ s.textContent='Vérification…';s.style.color='#e7b84b';r.textContent='Connexion à '+API+'/health';
+ try{const res=await fetch(API+'/health');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();s.textContent='En ligne';s.style.color='#46d18a';r.textContent=JSON.stringify(data);}
+ catch(e){s.textContent='Non vérifié';s.style.color='#ff7373';r.textContent='Impossible de lire /health depuis cette page. Vérifie le serveur et les autorisations CORS. Détail : '+e.message;}
+}
+async function loadSessions(){
+ const out=document.getElementById('sessionResult');out.textContent='Chargement…';
+ try{const res=await fetch(API+'/sessions');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();out.textContent=JSON.stringify(data,null,2);}
+ catch(e){out.textContent='Erreur de connexion aux sessions : '+e.message;}
+}
+checkServer();
+</script>
+</body>
+</html>
