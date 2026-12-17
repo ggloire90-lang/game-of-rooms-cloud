@@ -1,7 +1,7 @@
 {
   "name": "game-of-rooms-cloud",
-  "version": "0.2.0",
-  "description": "GAME OF ROOMS web interface and demo API",
+  "version": "0.3.0",
+  "description": "Game of Rooms multi-platform catalog prototype",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

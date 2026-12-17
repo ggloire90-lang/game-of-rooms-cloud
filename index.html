@@ -35,11 +35,28 @@ footer{text-align:center;padding:30px;color:#777f90;border-top:1px solid var(--l
  <div class="hero-art">♜<div style="font-size:16px;letter-spacing:4px">GAME ON</div></div>
 </section>
 <div class="status" id="serveur"><div><span>État de l'API :</span> <strong id="apiStatus">Vérification…</strong><div id="apiResult">Connexion à Render…</div></div><button class="btn secondary" onclick="checkServer()">Tester le serveur</button></div>
-<h2 id="jeux">Catalogue de jeux</h2>
-<div class="grid">
- <article class="card"><div class="icon">🕹️</div><h3>Jeux PC gratuits</h3><span class="tag">Catalogue en préparation</span><p>Découvre des jeux gratuits et open source compatibles PC. Les jeux seront ajoutés après vérification de leur licence.</p><button class="btn secondary" onclick="alert('Le catalogue jouable sera ajouté dans une prochaine version.')">Explorer</button></article>
- <article class="card"><div class="icon">🎮</div><h3>Jeux rétro & homebrew</h3><span class="tag">Sélection à venir</span><p>Une rubrique dédiée aux créations homebrew et aux jeux dont l'utilisation est autorisée.</p><button class="btn secondary" onclick="alert('La rubrique rétro est en préparation.')">Voir la sélection</button></article>
- <article class="card"><div class="icon">👥</div><h3>Multijoueur</h3><span class="tag">Fonction démo</span><p>Prépare l'organisation des sessions et l'accès de tes amis. Le jeu en streaming sera ajouté séparément.</p><button class="btn secondary" onclick="document.querySelector('#sessions').scrollIntoView({behavior:'smooth'})">Accéder aux sessions</button></article>
+<h2 id="jeux">Catalogue multi-plateformes</h2>
+<p style="color:var(--muted);line-height:1.5">Choisis une plateforme pour parcourir les jeux. Les jeux commerciaux ne sont pas fournis avec le site : utilise tes copies personnelles et des logiciels/BIOS obtenus légalement. Les boutons « Infos » affichent le statut du support. Le lancement cloud est une fonction future.</p>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0">
+<button class="btn secondary filter" data-platform="all">Toutes</button>
+<button class="btn secondary filter" data-platform="PC">PC</button>
+<button class="btn secondary filter" data-platform="Xbox 360">Xbox 360</button>
+<button class="btn secondary filter" data-platform="PSP">PSP</button>
+<button class="btn secondary filter" data-platform="PS2">PS2</button>
+<button class="btn secondary filter" data-platform="PS3">PS3</button>
+<button class="btn secondary filter" data-platform="PS4">PS4</button>
+<button class="btn secondary filter" data-platform="PS1">PS1</button>
+</div>
+<div class="grid" id="gameGrid">
+ <article class="card game" data-platform="PC"><div class="icon">🏎️</div><h3>SuperTuxKart</h3><span class="tag">PC · Gratuit</span><p>Course arcade et multijoueur local.</p><a href="https://supertuxkart.net/" target="_blank" rel="noopener"><button class="btn">Télécharger légalement</button></a></article>
+ <article class="card game" data-platform="PC"><div class="icon">⚔️</div><h3>0 A.D.</h3><span class="tag">PC · Open source</span><p>Stratégie historique en temps réel.</p><a href="https://play0ad.com/" target="_blank" rel="noopener"><button class="btn">Télécharger légalement</button></a></article>
+ <article class="card game" data-platform="PC"><div class="icon">🚀</div><h3>Xonotic</h3><span class="tag">PC · Open source</span><p>FPS rapide en arène et multijoueur.</p><a href="https://xonotic.org/" target="_blank" rel="noopener"><button class="btn">Télécharger légalement</button></a></article>
+ <article class="card game" data-platform="PS1"><div class="icon">🎮</div><h3>PlayStation 1</h3><span class="tag">Émulation possible · À configurer</span><p>Support possible avec un émulateur compatible et tes propres jeux/BIOS. Aucun jeu préinstallé.</p><button class="btn secondary" onclick="platformInfo('PS1')">Infos support</button></article>
+ <article class="card game" data-platform="PSP"><div class="icon">🎮</div><h3>PSP</h3><span class="tag">Émulation possible · À configurer</span><p>Émulation possible avec PPSSPP pour de nombreux titres, selon la compatibilité et les ressources serveur.</p><button class="btn secondary" onclick="platformInfo('PSP')">Infos support</button></article>
+ <article class="card game" data-platform="PS2"><div class="icon">🎮</div><h3>PlayStation 2</h3><span class="tag">Émulation possible · À configurer</span><p>Émulation possible avec PCSX2, mais performance et compatibilité dépendent du jeu et du serveur.</p><button class="btn secondary" onclick="platformInfo('PS2')">Infos support</button></article>
+ <article class="card game" data-platform="Xbox 360"><div class="icon">🟢</div><h3>Xbox 360</h3><span class="tag">Support expérimental</span><p>Émulation exigeante et variable selon le titre. Pas de lancement cloud actif sur cette version.</p><button class="btn secondary" onclick="platformInfo('Xbox 360')">Infos support</button></article>
+ <article class="card game" data-platform="PS3"><div class="icon">🔴</div><h3>PlayStation 3</h3><span class="tag">Support expérimental</span><p>Émulation très exigeante avec compatibilité par jeu. Serveur puissant nécessaire.</p><button class="btn secondary" onclick="platformInfo('PS3')">Infos support</button></article>
+ <article class="card game" data-platform="PS4"><div class="icon">🟡</div><h3>PlayStation 4</h3><span class="tag">En recherche · Non disponible</span><p>L'émulation PS4 reste très limitée. Cette plateforme est affichée comme projet futur, pas comme service opérationnel.</p><button class="btn secondary" onclick="platformInfo('PS4')">Infos support</button></article>
 </div>
 <h2 id="sessions">Sessions de jeu</h2>
 <section class="sessions"><h3>Sessions disponibles</h3><p>Cette interface demande la liste des sessions à l'API. Pour l'instant, le serveur renvoie une liste de démonstration vide.</p><button class="btn" onclick="loadSessions()">Actualiser les sessions</button><p id="sessionResult">Aucune session chargée pour le moment.</p></section>
@@ -57,6 +74,23 @@ async function loadSessions(){
  const out=document.getElementById('sessionResult');out.textContent='Chargement…';
  try{const res=await fetch(API+'/sessions');if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();out.textContent=JSON.stringify(data,null,2);}
  catch(e){out.textContent='Erreur de connexion aux sessions : '+e.message;}
+}
+
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ const platform=btn.dataset.platform;
+ document.querySelectorAll('.game').forEach(card=>card.style.display=(platform==='all'||card.dataset.platform===platform)?'block':'none');
+}));
+function platformInfo(platform){
+ const notes={
+ 'PC':'Des jeux PC gratuits sont listés avec leurs sites officiels. Le cloud gaming PC nécessite une machine serveur avec GPU et une solution de streaming.',
+ 'PS1':'Émulation généralement abordable, mais il faut préparer l’émulateur et utiliser tes propres copies de jeux et BIOS si requis.',
+ 'PSP':'PPSSPP est un émulateur connu. La compatibilité varie selon les jeux et les performances du serveur.',
+ 'PS2':'PCSX2 peut faire tourner de nombreux titres, mais les exigences matérielles et la compatibilité varient.',
+ 'Xbox 360':'Xenia est un projet d’émulation en développement. Les résultats varient beaucoup et le serveur doit être puissant.',
+ 'PS3':'RPCS3 émule certains jeux PS3. Cela demande souvent un CPU puissant et un réglage par jeu.',
+ 'PS4':'L’émulation PS4 n’est pas assez mature pour proposer un catalogue cloud fiable actuellement.'
+ };
+ alert(platform+' — '+notes[platform]+'\\n\\nCette interface ne lance pas encore les jeux en streaming.');
 }
 checkServer();
 </script>
