@@ -1,18 +1,9 @@
-# GAME OF ROOMS — serveur API de démarrage
+# GAME OF ROOMS — THE NEWS LEGENDS (Web V1)
 
-Cette version fournit uniquement une petite API de test, pas encore un serveur de streaming de jeux.
+## Deployment on Render
+- Runtime: Node
+- Build Command: `npm install`
+- Start Command: `npm start`
 
-## Déploiement sur Render
-- Type : Web Service
-- Dépôt : votre dépôt GitHub `game-of-rooms-cloud`
-- Build Command : `npm install`
-- Start Command : `npm start`
-- Environment : Node
-
-Après déploiement, ouvrir l'adresse Render suivie de `/health` pour vérifier que l'API répond.
-
-Routes :
-- `GET /` ou `GET /health` : statut de l'API
-- `GET /sessions` : liste vide de sessions de démonstration
-
-Aucune ROM, aucun jeu commercial, aucun émulateur ni streaming n'est inclus.
+This package serves `index.html` at `/`, with demo API endpoints `/health` and `/sessions`.
+The website is a prototype. Real game streaming, emulators, and actual multiplayer sessions are not included yet.

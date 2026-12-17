@@ -1,9 +1,12 @@
 {
-  "name": "game-of-rooms-cloud-server",
-  "version": "0.1.0",
-  "private": true,
-  "description": "API de démarrage pour GAME OF ROOMS",
+  "name": "game-of-rooms-cloud",
+  "version": "0.2.0",
+  "description": "GAME OF ROOMS web interface and demo API",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
